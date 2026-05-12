@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Summary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="flex items-start justify-center py-10 px-4">
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <div class="w-full max-w-2xl">
+
+    <!-- Header -->
+    <div class="animate-in text-center mb-8">
+      <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
+           style="background:linear-gradient(135deg,#059669,#10b981)">
+        <svg class="w-8 h-8" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <h1 class="text-3xl font-bold text-white">Student Summary</h1>
+      <p id="meta" class="text-sm mt-1" style="color:rgba(255,255,255,0.35)">Loading from database…</p>
+
+      <!-- Stats -->
+      <div class="flex gap-4 justify-center mt-5 flex-wrap">
+        <div class="stat-box">
+          <div class="stat-num" id="total-count" style="color:#a78bfa">—</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:#10b981">DB</div>
+          <div class="stat-label">SQLite Saved</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Cards -->
+    <div id="list" class="flex flex-col gap-4">
+      <!-- Populated by summary.js -->
+      <div class="empty-state">
+        <div class="spinner" style="margin:0 auto 16px"></div>
+        <p>Loading students…</p>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="no-print flex gap-3 mt-7">
+      <button class="btn-secondary" onclick="window.print()">🖨️ Print</button>
+      <button class="btn-danger"    onclick="clearAll()">🗑️ Clear All</button>
+    </div>
+
+    <p class="text-center text-xs mt-4" style="color:rgba(255,255,255,0.13)">
+      All data is stored in the local SQLite database — persists across sessions
+    </p>
+  </div>
+
+  <script src="summary.js"></script>
+</body>
+</html>
